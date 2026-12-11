@@ -166,9 +166,14 @@ main{max-width:980px;margin:0 auto;position:relative;z-index:1}
 .ch03.big{font-family:var(--f-osd);font-size:24px;letter-spacing:.1em;color:var(--osd);opacity:.75;border:1px solid rgba(209,194,176,.25);padding:2px 14px;
   text-shadow:1px 0 0 rgba(255,60,60,.3),-1px 0 0 rgba(60,200,255,.3)}
 .ch03.big:hover{opacity:1;border-color:var(--cream)}
-.heroplay{margin-top:22px;text-align:center;font-family:var(--f-osd);font-size:22px;letter-spacing:.08em}
-.heroplay a{color:var(--osd);text-decoration:none;border-bottom:1px solid rgba(209,194,176,.25);padding-bottom:2px;transition:color .15s,border-color .15s}
-.heroplay a:hover,.heroplay a:focus-visible{color:#fff;border-color:currentColor;outline:none}
+/* Teksti-TV:n värinäppäimet */
+.fastext{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;margin-top:30px;font-family:var(--f-osd);font-size:21px;letter-spacing:.1em}
+.fastext .fx{--c:#b8473c;display:inline-flex;align-items:center;gap:9px;color:var(--cream);text-decoration:none;padding:4px 2px;transition:color .12s}
+.fastext .fx i{display:block;width:16px;height:11px;background:var(--c);opacity:.82;box-shadow:0 0 8px color-mix(in srgb,var(--c) 45%,transparent)}
+.fastext .g{--c:#4f9a55}.fastext .y{--c:#c9a83a}.fastext .b{--c:#3f63b8}
+.fastext .fx:hover,.fastext .fx:focus-visible{color:var(--c);outline:none}
+.fastext .fx:hover i,.fastext .fx:focus-visible i{opacity:1;animation:blink 1s steps(1) infinite}
+@media (max-width:520px){ .fastext{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:10px 30px;font-size:19px} }
 .tagline{margin-top:28px;text-align:center;font-family:var(--f-mono);font-size:12px;letter-spacing:.42em;color:var(--dim);text-transform:uppercase}
 
 /* --- sections --- */
@@ -350,7 +355,12 @@ body.paused main{animation:hold .12s steps(2) infinite}
         <img class="ghost c" src="assets/logo.png" alt="" aria-hidden="true">
       </h1>
       <p class="tagline">Kymmenen tikkuu · ulkona nyt</p>
-      <p class="heroplay"><a href="https://open.spotify.com/album/56GnoRzyyyhodvIzc0Ct56" target="_blank" rel="noopener">▶ Kuuntele albumi</a></p>
+      <nav class="fastext" aria-label="Pikalinkit">
+        <a class="fx r" href="https://open.spotify.com/album/56GnoRzyyyhodvIzc0Ct56" target="_blank" rel="noopener"><i aria-hidden="true"></i>KUUNTELE</a>
+        <a class="fx g" href="https://www.youtube.com/@Viistone" target="_blank" rel="noopener"><i aria-hidden="true"></i>KATSO</a>
+        <a class="fx y" href="https://www.instagram.com/viistone/" target="_blank" rel="noopener"><i aria-hidden="true"></i>SEURAA</a>
+        <a class="fx b" href="#pelit" id="fxpelit"><i aria-hidden="true"></i>PELIT</a>
+      </nav>
     </div>
   </header>
 
@@ -412,7 +422,7 @@ body.paused main{animation:hold .12s steps(2) infinite}
     <p class="note">Ohjaus Viistone · Kuvaus Antti Hedlund</p>
   </section>
 
-  <section class="games" aria-label="Pelit">
+  <section class="games" id="pelit" aria-label="Pelit">
     <p class="playlink"><button class="tapebtn" id="ch03b" type="button" aria-label="Ihme pelejä" aria-expanded="false" aria-controls="gamepick">
       <span class="tapeimg"><img src="assets/tape.webp?v=2" alt="" width="525" height="335" decoding="async"><img class="reel" src="assets/tape_hub_l.webp" alt="" style="left:24.190%;top:39.701%;width:10.667%"><img class="reel" src="assets/tape_hub_r.webp" alt="" style="left:64.190%;top:39.403%;width:10.667%"></span>
     </button></p>
@@ -1389,6 +1399,7 @@ body.gameopen{overflow:hidden}
   b.addEventListener('click', function(){ show(g.hidden); });
   if (location.hash === '#pelit'){ show(true); setTimeout(function(){ g.scrollIntoView({block:'center'}); }, 400); }
   window.__showGames = function(){ show(true); g.scrollIntoView({block:'center'}); };
+  var fx = document.getElementById('fxpelit'); if (fx) fx.addEventListener('click', function(e){ e.preventDefault(); show(true); scrollTo({top: b.getBoundingClientRect().top + scrollY - 70, behavior:'smooth'}); });
   var h2 = document.getElementById('pick02'); if (h2) h2.addEventListener('click', function(){ location.href = 'heita.html?v=22'; });
 })();
 </script>
