@@ -96,7 +96,8 @@ main{max-width:980px;margin:0 auto;position:relative;z-index:1}
 .logo.glitch .c{opacity:.5;transform:translate(4px,1px)}
 .logo.glitch .main{clip-path:inset(0 0 0 0);transform:translateX(2px) skewX(-2deg)}
 .logo .main{transition:transform .08s steps(2)}
-.playlink{margin:clamp(44px, 7vh, 72px) 0 0;text-align:center}
+.playlink{margin:0;text-align:center}
+.games{text-align:center}
 .hiscores{display:grid;grid-template-columns:repeat(4,minmax(0,170px));gap:16px;justify-content:center;margin:14px auto 0;font-family:var(--f-osd);font-size:18px;letter-spacing:.05em;color:var(--grey);text-align:left}
 .hiscores[hidden],.gamepick[hidden] + .hiscores{display:none}
 .hiscores .hg{display:block;padding:0 4px}
@@ -344,18 +345,6 @@ body.paused main{animation:hold .12s steps(2) infinite}
         <img class="ghost c" src="assets/logo.png" alt="" aria-hidden="true">
       </h1>
       <p class="tagline">Kymmenen tikkuu · 13.11.2026</p>
-      <p class="playlink"><button class="tapebtn" id="ch03b" type="button" aria-label="Ihme pelejä" aria-expanded="false" aria-controls="gamepick">
-        <span class="tapeimg"><img src="assets/tape.webp?v=2" alt="" width="525" height="335" decoding="async"><img class="reel" src="assets/tape_hub_l.webp" alt="" style="left:24.190%;top:39.701%;width:10.667%"><img class="reel" src="assets/tape_hub_r.webp" alt="" style="left:64.190%;top:39.403%;width:10.667%"></span>
-      </button></p>
-      <div class="gamepick" id="gamepick" hidden>
-        <button class="pick" id="pick02" type="button"><span class="img hthumb" style="background-image:url(assets/heita/thumb.jpg)" aria-hidden="true"></span><span class="ch">CH 02</span><span class="nm">Heitä Viistone</span></button>
-        <button class="pick" id="pick03" type="button"><span class="img" style="background-image:url(assets/peli/thumb.jpg)" aria-hidden="true"></span><span class="ch">CH 03</span><span class="nm">Tulitikusta maailmankaikkeuteen</span></button>
-        <button class="pick" id="ch06b" type="button"><span class="img rat" style="background-image:url(assets/posti/rat.webp)" aria-hidden="true"></span><span class="ch">CH 06</span><span class="nm">Postinkantaja</span></button>
-        <button class="pick" id="pick09" type="button"><span class="img kthumb" style="background-image:url(assets/kirilii/thumb.jpg)" aria-hidden="true"></span><span class="ch">CH 09</span><span class="nm">Kirilii</span></button>
-        <button class="pick ch00" id="pick00" type="button" hidden><span class="img" style="background-image:url(assets/hymy/hymy.png)" aria-hidden="true"></span><span class="ch">CH 00</span><span class="nm">Hymytyttö</span></button>
-        <p class="pnote">Peleissä on verta, kiroilua ja alkoholia. Suositus 16+.</p>
-      </div>
-      <div class="hiscores" id="hiscores" aria-live="polite" hidden><div class="hg" id="hs02" hidden><p class="hgn">CH 02 · HEITÄ VIISTONE</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENNÄTYS</span><span class="ha"></span></div></div><div class="hg" id="hs03" hidden><p class="hgn">CH 03 · TULITIKUSTA</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENNÄTYS</span><span class="ha"></span></div></div><div class="hg" id="hs06" hidden><p class="hgn">CH 06 · POSTINKANTAJA</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENNÄTYS</span><span class="ha"></span></div></div><div class="hg" id="hs09" hidden><p class="hgn">CH 09 · KIRILII</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENITEN</span><span class="ha"></span></div></div></div>
     </div>
   </header>
 
@@ -415,6 +404,21 @@ body.paused main{animation:hold .12s steps(2) infinite}
       <span class="meta">SP · YOUTUBE</span>
     </a>
     <p class="note">Ohjaus Viistone · Kuvaus Antti Hedlund</p>
+  </section>
+
+  <section class="games" aria-label="Pelit">
+    <p class="playlink"><button class="tapebtn" id="ch03b" type="button" aria-label="Ihme pelejä" aria-expanded="false" aria-controls="gamepick">
+      <span class="tapeimg"><img src="assets/tape.webp?v=2" alt="" width="525" height="335" decoding="async"><img class="reel" src="assets/tape_hub_l.webp" alt="" style="left:24.190%;top:39.701%;width:10.667%"><img class="reel" src="assets/tape_hub_r.webp" alt="" style="left:64.190%;top:39.403%;width:10.667%"></span>
+    </button></p>
+    <div class="gamepick" id="gamepick" hidden>
+      <button class="pick" id="pick02" type="button"><span class="img hthumb" style="background-image:url(assets/heita/thumb.jpg)" aria-hidden="true"></span><span class="ch">CH 02</span><span class="nm">Heitä Viistone</span></button>
+      <button class="pick" id="pick03" type="button"><span class="img" style="background-image:url(assets/peli/thumb.jpg)" aria-hidden="true"></span><span class="ch">CH 03</span><span class="nm">Tulitikusta maailmankaikkeuteen</span></button>
+      <button class="pick" id="ch06b" type="button"><span class="img rat" style="background-image:url(assets/posti/rat.webp)" aria-hidden="true"></span><span class="ch">CH 06</span><span class="nm">Postinkantaja</span></button>
+      <button class="pick" id="pick09" type="button"><span class="img kthumb" style="background-image:url(assets/kirilii/thumb.jpg)" aria-hidden="true"></span><span class="ch">CH 09</span><span class="nm">Kirilii</span></button>
+      <button class="pick ch00" id="pick00" type="button" hidden><span class="img" style="background-image:url(assets/hymy/hymy.png)" aria-hidden="true"></span><span class="ch">CH 00</span><span class="nm">Hymytyttö</span></button>
+      <p class="pnote">Peleissä on verta, kiroilua ja alkoholia. Suositus 16+.</p>
+    </div>
+    <div class="hiscores" id="hiscores" aria-live="polite" hidden><div class="hg" id="hs02" hidden><p class="hgn">CH 02 · HEITÄ VIISTONE</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENNÄTYS</span><span class="ha"></span></div></div><div class="hg" id="hs03" hidden><p class="hgn">CH 03 · TULITIKUSTA</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENNÄTYS</span><span class="ha"></span></div></div><div class="hg" id="hs06" hidden><p class="hgn">CH 06 · POSTINKANTAJA</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENNÄTYS</span><span class="ha"></span></div></div><div class="hg" id="hs09" hidden><p class="hgn">CH 09 · KIRILII</p><div><span class="hl">TÄNÄÄN</span><span class="ht"></span></div><div><span class="hl">ENITEN</span><span class="ha"></span></div></div></div>
   </section>
 
   <section aria-label="Medialle">
