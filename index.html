@@ -13,7 +13,7 @@
 <meta property="og:locale" content="fi_FI">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Viistone · Kymmenen tikkuu">
-<meta property="og:description" content="Helsinkiläinen rap-artisti, suomalaista vaihtoehtoräppiä. Kymmenen tikkuu, albumi 13.11.2026.">
+<meta property="og:description" content="Helsinkiläinen rap-artisti, suomalaista vaihtoehtoräppiä. Kymmenen tikkuu -albumi ulkona nyt.">
 <meta property="og:url" content="https://viistone.com/">
 <meta property="og:image" content="https://viistone.com/assets/cover.jpg">
 <meta property="og:image:width" content="900">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="Kymmenen tikkuu -albumin kansi">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Viistone · Kymmenen tikkuu">
-<meta name="twitter:description" content="Suomalaista vaihtoehtoräppiä. Kymmenen tikkuu, albumi 13.11.2026.">
+<meta name="twitter:description" content="Suomalaista vaihtoehtoräppiä. Kymmenen tikkuu -albumi ulkona nyt.">
 <meta name="twitter:image" content="https://viistone.com/assets/cover.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
@@ -166,6 +166,9 @@ main{max-width:980px;margin:0 auto;position:relative;z-index:1}
 .ch03.big{font-family:var(--f-osd);font-size:24px;letter-spacing:.1em;color:var(--osd);opacity:.75;border:1px solid rgba(209,194,176,.25);padding:2px 14px;
   text-shadow:1px 0 0 rgba(255,60,60,.3),-1px 0 0 rgba(60,200,255,.3)}
 .ch03.big:hover{opacity:1;border-color:var(--cream)}
+.heroplay{margin-top:22px;text-align:center;font-family:var(--f-osd);font-size:22px;letter-spacing:.08em}
+.heroplay a{color:var(--osd);text-decoration:none;border-bottom:1px solid rgba(209,194,176,.25);padding-bottom:2px;transition:color .15s,border-color .15s}
+.heroplay a:hover,.heroplay a:focus-visible{color:#fff;border-color:currentColor;outline:none}
 .tagline{margin-top:28px;text-align:center;font-family:var(--f-mono);font-size:12px;letter-spacing:.42em;color:var(--dim);text-transform:uppercase}
 
 /* --- sections --- */
@@ -188,6 +191,8 @@ section{border-top:1px solid var(--line);padding-block:56px}
 .tracks li{break-inside:avoid;display:grid;grid-template-columns:34px 1fr;padding-block:5px;color:var(--cream)}
 .tracks li span{font-family:var(--f-mono);font-size:12px;color:var(--ember);padding-top:3px}
 .tracks li em{font-style:normal;color:var(--dim)}
+.tracks li{display:block}
+.tracks a.tl{display:grid;grid-template-columns:34px 1fr;color:inherit;text-decoration:none;outline:none}
 
 /* --- video tape --- */
 .tape{display:block;position:relative;border:1px solid var(--line);background:#050505;aspect-ratio:16/9;max-width:100%;text-decoration:none;overflow:hidden}
@@ -244,10 +249,10 @@ h1.logo{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .stream a:hover{color:var(--cream);border-color:var(--ember)}
 
 /* tracklist as a tape index */
-.tracks li{cursor:default;position:relative;transition:color .15s}
+.tracks li{cursor:pointer;position:relative;transition:color .15s}
 .tracks li::before{content:"▶";position:absolute;left:-22px;top:5px;font-size:11px;color:var(--ember);opacity:0}
-.tracks li:hover,.tracks li:focus-visible,.tracks li.on{color:#fff;outline:none}
-.tracks li:hover::before,.tracks li:focus-visible::before,.tracks li.on::before{opacity:1;animation:blink 1s steps(1) infinite}
+.tracks li:hover,.tracks li:focus-within,.tracks li.on{color:#fff;outline:none}
+.tracks li:hover::before,.tracks li:focus-within::before,.tracks li.on::before{opacity:1;animation:blink 1s steps(1) infinite}
 .tracks li.jolt{animation:jolt .22s steps(3) 1 !important}
 @keyframes jolt{0%{transform:translateX(5px);text-shadow:2px 0 rgba(255,60,60,.6),-2px 0 rgba(60,200,255,.6)}50%{transform:translateX(-3px)}100%{transform:none;text-shadow:none}}
 
@@ -344,7 +349,8 @@ body.paused main{animation:hold .12s steps(2) infinite}
         <img class="ghost r" src="assets/logo.png" alt="" aria-hidden="true">
         <img class="ghost c" src="assets/logo.png" alt="" aria-hidden="true">
       </h1>
-      <p class="tagline">Kymmenen tikkuu · 13.11.2026</p>
+      <p class="tagline">Kymmenen tikkuu · ulkona nyt</p>
+      <p class="heroplay"><a href="https://open.spotify.com/album/56GnoRzyyyhodvIzc0Ct56" target="_blank" rel="noopener">▶ Kuuntele albumi</a></p>
     </div>
   </header>
 
@@ -382,16 +388,16 @@ body.paused main{animation:hold .12s steps(2) infinite}
   <section aria-label="Kappalelista">
     <p class="label rv">Kappaleet</p>
     <ol class="tracks rv">
-      <li tabindex="0" data-n="0" data-name="PROLOGI"><span>01</span>Prologi</li>
-      <li tabindex="0" data-n="1" data-name="KYMMENEN TIKKUU"><span>02</span>Kymmenen tikkuu</li>
-      <li tabindex="0" data-n="2" data-name="PITKÄSILTA"><span>03</span><div>Pitkäsilta <em>(feat. Antti Who)</em></div></li>
-      <li tabindex="0" data-n="3" data-name="SYMMETRISII UNII"><span>04</span>Symmetrisii unii</li>
-      <li tabindex="0" data-n="4" data-name="VÄLII VUODELLA"><span>05</span><div>Välii vuodella <em>(feat. eQ)</em></div></li>
-      <li tabindex="0" data-n="5" data-name="POSTINKANTAJA"><span>06</span>Postinkantaja</li>
-      <li tabindex="0" data-n="6" data-name="HYMYTYTTÖ"><span>07</span>Hymytyttö</li>
-      <li tabindex="0" data-n="7" data-name="KOTIINPALUU KAI JOTENKI JÄRJESTYY"><span>08</span>Kotiinpaluu kai jotenki järjestyy</li>
-      <li tabindex="0" data-n="8" data-name="VIKA SELKÄ"><span>09</span>Vika selkä</li>
-      <li tabindex="0" data-n="9" data-name="EPILOGI"><span>10</span>Epilogi</li>
+      <li data-n="0" data-name="PROLOGI"><a class="tl" href="https://open.spotify.com/track/2pEId8vLnkB9LuzfhDEMYp" target="_blank" rel="noopener"><span>01</span>Prologi</a></li>
+      <li data-n="1" data-name="KYMMENEN TIKKUU"><a class="tl" href="https://open.spotify.com/track/1zVCRrGWNlDV887pmlnS8s" target="_blank" rel="noopener"><span>02</span>Kymmenen tikkuu</a></li>
+      <li data-n="2" data-name="PITKÄSILTA"><a class="tl" href="https://open.spotify.com/track/1DT8glVIYeYMGhSpSs8f9A" target="_blank" rel="noopener"><span>03</span><div>Pitkäsilta <em>(feat. Antti Who)</em></div></a></li>
+      <li data-n="3" data-name="SYMMETRISII UNII"><a class="tl" href="https://open.spotify.com/track/2kpFvNcMRLFWagDIheQiVz" target="_blank" rel="noopener"><span>04</span>Symmetrisii unii</a></li>
+      <li data-n="4" data-name="VÄLII VUODELLA"><a class="tl" href="https://open.spotify.com/track/2MYmtfBV3DTK7btey3Sxlb" target="_blank" rel="noopener"><span>05</span><div>Välii vuodella <em>(feat. eQ)</em></div></a></li>
+      <li data-n="5" data-name="POSTINKANTAJA"><a class="tl" href="https://open.spotify.com/track/7nfwmDeiouOpRw1CTRjh2U" target="_blank" rel="noopener"><span>06</span>Postinkantaja</a></li>
+      <li data-n="6" data-name="HYMYTYTTÖ"><a class="tl" href="https://open.spotify.com/track/2UJAjXAZqKFr7FuOfuT9fe" target="_blank" rel="noopener"><span>07</span>Hymytyttö</a></li>
+      <li data-n="7" data-name="KOTIINPALUU KAI JOTENKI JÄRJESTYY"><a class="tl" href="https://open.spotify.com/track/781HHnJ6TQEeNHyGGQeNwq" target="_blank" rel="noopener"><span>08</span>Kotiinpaluu kai jotenki järjestyy</a></li>
+      <li data-n="8" data-name="VIKA SELKÄ"><a class="tl" href="https://open.spotify.com/track/2Qs8y3EQnrKYCsM9hKGRT2" target="_blank" rel="noopener"><span>09</span>Vika selkä</a></li>
+      <li data-n="9" data-name="EPILOGI"><a class="tl" href="https://open.spotify.com/track/1ZoLlKE8TvdiAaoTx8HYZJ" target="_blank" rel="noopener"><span>10</span>Epilogi</a></li>
     </ol>
   </section>
 
@@ -523,9 +529,8 @@ window.VIISTONE_EMBED = true;
       ms.forEach(function(m,i){ m.classList.toggle('hint', i===n); });
     }
     function uncue(){ li.classList.remove('on'); mode.innerHTML = PLAY; ms.forEach(function(m){ m.classList.remove('hint'); }); }
-    li.addEventListener('mouseenter', cue); li.addEventListener('focus', cue);
-    li.addEventListener('mouseleave', uncue); li.addEventListener('blur', uncue);
-    li.addEventListener('click', cue);
+    li.addEventListener('mouseenter', cue); li.addEventListener('focusin', cue);
+    li.addEventListener('mouseleave', uncue); li.addEventListener('focusout', uncue);
   });
 
 
